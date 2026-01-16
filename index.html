@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CECYTEM – Sistema de Justificantes</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+</head>
+<body>
+<header>
+    <h1><i class="bi bi-mortarboard"></i> CECYTEM – SEJD</h1>
+    <nav>
+        <a href="index.html"><i class="bi bi-house"></i> Inicio</a>
+        <a href="justificar.html"><i class="bi bi-upload"></i> Justificar</a>
+        
+        <a href="admin.html"><i class="bi bi-person-lock"></i> Admin</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h2>Sistema de Justificantes Digitales</h2>
+    <p>Control escolar moderno y eficiente.</p>
+</section>
+<!-- ASISTENTE VIRTUAL -->
+<div id="chatbot">
+    <div id="chat-header">Asistente CECYTEM 🤖</div>
+    <div id="chat-body"></div>
+    <div id="chat-input-box">
+        <input type="text" id="chat-input" placeholder="Escribe tu pregunta...">
+        <button id="chat-send">Enviar</button>
+    </div>
+</div>
+
+<style>
+#chatbot{
+    position:fixed;
+    bottom:20px;
+    right:20px;
+    width:320px;
+    background:rgba(255,255,255,0.08);
+    backdrop-filter:blur(12px);
+    box-shadow:0 0 20px rgba(0,0,0,0.7);
+    border-radius:15px;
+    overflow:hidden;
+    font-family:Poppins;
+    z-index:9999;
+}
+#chat-header{
+    background:#00eaff;
+    color:black;
+    padding:12px;
+    font-weight:bold;
+    text-align:center;
+}
+#chat-body{
+    height:260px;
+    padding:10px;
+    overflow-y:auto;
+}
+#chat-input-box{
+    display:flex;
+}
+#chat-input{
+    flex:1;
+    padding:10px;
+    border:none;
+    outline:none;
+    background:rgba(255,255,255,0.1);
+    color:white;
+}
+#chat-send{
+    background:#00eaff;
+    border:none;
+    padding:10px 15px;
+    cursor:pointer;
+    color:black;
+    font-weight:bold;
+}
+.msg{margin:8px 0;padding:8px;border-radius:10px;}
+.user{background:#00eaff;color:black;text-align:right;}
+.bot{background:rgba(255,255,255,0.15);color:white;}
+</style>
+
+<script>
+const body=document.getElementById("chat-body");
+const input=document.getElementById("chat-input");
+const send=document.getElementById("chat-send");
+
+function botResponse(txt){
+    let r="";
+    txt=txt.toLowerCase();
+
+    if(txt.includes("justificante")) r="Puedes subir tu justificante desde la sección 'Justificar'.";
+else if(txt.includes("admin")) r="Para entrar al modo administrador usa la contraseña: admin123";
+else if(txt.includes("pdf")) r="Puedes descargar el PDF desde la sección 'Listado'.";
+else if(txt.includes("hola")) r="¡Hola! ¿En qué te ayudo?";
+else if(txt.includes("puto")) r="tu mama!";
+else if(txt.includes("tayvhelin")) r="un tinaco de 1000 litros JAJAJAJA!";
+else if(txt.includes("yayis")) r="otro tinaco pero de 1200 litros MUEJEJEJEJE!";
+else if(txt.includes("gordo")) r="un sismo de 8.8 we nmms JAJAJAJAJA!";
+else if(txt.includes("kalel")) r="ese we es mi perro!!!!";
+else if(txt.includes("renata")) r="mi perra!!";
+else if(txt.includes("axel")) r="ta guapo el morro we";
+else if(txt.includes("barrios")) r="pinche viejo rabo verde";
+else if(txt.includes("donovan")) r="inteligente el morro";
+else if(txt.includes("ximena")) r="ahh que te digo JAJAJAJA!";
+else if(txt.includes("xime")) r="ella guapa,preciosa,chula,hermosaaa";
+else r="no digas mamadas wey, solo puedo ayudarte con justificantes, admin, PDF y dudas del sistema pendejete";
+
+    body.innerHTML+=`<div class='msg bot'>${r}</div>`;
+    body.scrollTop=body.scrollHeight;
+}
+
+send.onclick=()=>{
+    let text=input.value.trim();
+    if(!text) return;
+    body.innerHTML+=`<div class='msg user'>${text}</div>`;
+    input.value="";
+    body.scrollTop=body.scrollHeight;
+    setTimeout(()=>botResponse(text),600);
+};
+
+</script>
+
+</body>
+</html>

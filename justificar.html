@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Subir Justificante</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+    <h1>Subir Justificante</h1>
+    <nav>
+        <a href="index.html">Inicio</a>
+         
+    </nav>
+</header>
+
+<div class="container">
+    <h2>Enviar Justificante</h2>
+
+    <label>Nombre del Alumno:</label>
+    <input type="text" id="nombre" placeholder="Tu nombre">
+
+    <label>Motivo:</label>
+    <input type="text" id="motivo" placeholder="Motivo de la falta">
+
+    <label>Fecha de la Falta:</label>
+    <input type="date" id="fecha">
+
+    <label>Archivo Justificante:</label>
+    <input type="file" id="archivo">
+
+    <button onclick="guardarJustificante()">Enviar</button>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
